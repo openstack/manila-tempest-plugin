@@ -804,10 +804,12 @@
 
 - job:
     name: manila-tempest-plugin-dummy-no-dhss
-    description: Test the Dummy driver with DHSS=False
+    description: Test the Dummy driver with DHSS=False using gunicorn as the
+      manila-api web server
     parent: manila-tempest-plugin-standalone-base
     vars:
       devstack_localrc:
+        MANILA_WSGI_SERVER: gunicorn
         SHARE_DRIVER: manila.tests.share.drivers.dummy.DummyDriver
         MANILA_CONFIGURE_GROUPS: alpha,beta,gamma,membernet,netapp_active_iq
         MANILA_DEFAULT_SHARE_TYPE_EXTRA_SPECS: 'snapshot_support=True create_share_from_snapshot_support=True revert_to_snapshot_support=True mount_snapshot_support=True'
